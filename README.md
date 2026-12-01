@@ -64,6 +64,7 @@ resolução permanece documentada pela equipe.
 
 ```r
 prisma_screening_validate(screening, require_complete = TRUE, require_dual = TRUE)
+adjudication <- prisma_adjudication_template(screening)
 ```
 
 ### Fluxograma

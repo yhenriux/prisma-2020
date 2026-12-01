@@ -62,6 +62,38 @@ prisma_screening_validate <- function(decisions, require_complete = FALSE, requi
   list(valid = !length(errors), errors = errors, disagreements = disagreements)
 }
 
+#' Create an adjudication log from reviewer-level decisions
+#'
+#' @param decisions Data.frame returned by [prisma_screening_template()] and completed by reviewers.
+#' @param only_disagreements Include only record-stage groups with conflicting decisions.
+#' @return Data.frame for documenting final decisions and adjudication rationale.
+#' @export
+prisma_adjudication_template <- function(decisions, only_disagreements = TRUE) {
+  required <- c("record_id", "reviewer_id", "stage", "decision")
+  if (!is.data.frame(decisions) || !all(required %in% names(decisions)))
+    stop("Screening data are missing required columns.", call. = FALSE)
+  filled <- decisions[!is.na(decisions$decision) & nzchar(trimws(decisions$decision)), , drop = FALSE]
+  if (!nrow(filled)) return(data.frame(record_id=character(), stage=character(), initial_decisions=character(),
+    final_decision=character(), adjudicator=character(), resolution_note=character(), resolved_at=character(),
+    stringsAsFactors=FALSE))
+  key <- paste(filled$record_id, filled$stage, sep = "\r")
+  groups <- split(seq_len(nrow(filled)), key)
+  rows <- lapply(groups, function(ix) {
+    z <- filled[ix, , drop = FALSE]
+    decisions_text <- paste(paste0(z$reviewer_id, ": ", z$decision), collapse = "; ")
+    disagreement <- length(unique(z$decision)) > 1L
+    if (only_disagreements && !disagreement) return(NULL)
+    data.frame(record_id = z$record_id[1], stage = z$stage[1], initial_decisions = decisions_text,
+               final_decision = "", adjudicator = "", resolution_note = "", resolved_at = "",
+               stringsAsFactors = FALSE)
+  })
+  rows <- Filter(Negate(is.null), rows)
+  if (!length(rows)) return(data.frame(record_id=character(), stage=character(), initial_decisions=character(),
+    final_decision=character(), adjudicator=character(), resolution_note=character(), resolved_at=character(),
+    stringsAsFactors=FALSE))
+  do.call(rbind, rows)
+}
+
 #' Summarise PRISMA reporting readiness
 #'
 #' @param checklist Checklist data.frame from [prisma_checklist()].

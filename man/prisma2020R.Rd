@@ -7,6 +7,7 @@
 \alias{prisma_search_template}
 \alias{prisma_screening_template}
 \alias{prisma_screening_validate}
+\alias{prisma_adjudication_template}
 \alias{prisma_flow}
 \alias{prisma_flow_validate}
 \alias{prisma_flow_mermaid}
@@ -37,6 +38,8 @@ prisma_screening_template(record_ids = character(),
 
 prisma_screening_validate(decisions, require_complete = FALSE,
   require_dual = TRUE)
+
+prisma_adjudication_template(decisions, only_disagreements = TRUE)
 
 prisma_flow(databases = 0L, registers = 0L, other_sources = 0L,
   duplicates = 0L, removed_by_automation = 0L, other_removed = 0L,
@@ -70,6 +73,7 @@ prisma_report(checklist, flow = NULL)
   \item{reviewers}{Reviewer identifiers used to expand screening rows.}
   \item{decisions}{Screening data frame returned by \code{prisma_screening_template()} and completed by reviewers.}
   \item{require_dual}{Whether each completed record-stage must have at least two reviewers.}
+  \item{only_disagreements}{Whether the adjudication template should contain only conflicting decisions.}
   \item{databases}{Records identified through bibliographic databases.}
   \item{registers}{Records identified through study registers.}
   \item{other_sources}{Records identified through other sources.}

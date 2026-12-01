@@ -95,6 +95,7 @@ prisma_flow_validate <- function(flow) {
 }
 
 .check_counts <- function(x) {
+  if (any(lengths(x) != 1L)) stop("Each count must be a single value.", call. = FALSE)
   v <- unlist(x, use.names = FALSE)
   if (!is.numeric(v)) stop("Counts must be numeric whole numbers.", call. = FALSE)
   if (anyNA(v) || any(!is.finite(v)) || any(v < 0) || any(v != floor(v)))

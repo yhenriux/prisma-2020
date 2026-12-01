@@ -30,7 +30,7 @@ Requer R 4.1.0 ou superior. O núcleo usa apenas pacotes distribuídos com R.
 checklist <- prisma_checklist("all")
 checklist <- prisma_checklist_mark(
   checklist,
-  item_id = "6",
+  item_id = "PRISMA 2020:6",
   status = "reported",
   location = "Métodos, seção 2.2",
   evidence_note = "Bases, plataformas e datas da última busca estão descritas."
@@ -42,6 +42,8 @@ prisma_checklist_export(checklist, "prisma-checklist.md", format = "markdown")
 ```
 
 Os estados são `not_started`, `in_progress`, `reported` e `not_applicable`.
+Quando as duas checklists são carregadas, use o `entry_id` qualificado, como
+`PRISMA 2020:6` ou `PRISMA 2020 for Abstracts:6`, pois os números se repetem.
 Itens marcados como não aplicáveis exigem uma justificativa. A função
 `prisma_checklist("main")` retorna os itens e subitens da checklist principal;
 `prisma_checklist("abstract")` retorna os 12 itens do resumo.
@@ -153,4 +155,3 @@ Veja [`CONTRIBUTING.md`](CONTRIBUTING.md). Sugestões para novas extensões,
 formatos de exportação e traduções são bem-vindas. O texto oficial em inglês é
 mantido junto dos links para a fonte; traduções devem ser identificadas como
 traduções de apoio e não como tradução oficial do PRISMA.
-

@@ -13,6 +13,7 @@ prisma_checklist <- function(type = c("main", "abstract", "all")) {
   main <- .prisma_main_items()
   abstract <- .prisma_abstract_items()
   x <- switch(type, main = main, abstract = abstract, all = rbind(main, abstract))
+  x$entry_id <- paste(x$checklist, x$item_id, sep = ":")
   x$status <- "not_started"
   x$location <- ""
   x$evidence_note <- ""
@@ -122,8 +123,9 @@ prisma_checklist_mark <- function(checklist, item_id, status,
                                   location = "", evidence_note = "", reviewer = "") {
   status <- match.arg(status, c("not_started", "in_progress", "reported", "not_applicable"))
   .assert_checklist(checklist)
-  idx <- which(checklist$item_id == item_id)
-  if (length(idx) != 1L) stop("item_id must match exactly one row in checklist.", call. = FALSE)
+  idx <- which(checklist$entry_id == item_id)
+  if (!length(idx)) idx <- which(checklist$item_id == item_id)
+  if (length(idx) != 1L) stop("Use an item_id that matches one row, or the qualified entry_id shown in the checklist.", call. = FALSE)
   checklist$status[idx] <- status
   checklist$location[idx] <- as.character(location)[1]
   checklist$evidence_note[idx] <- as.character(evidence_note)[1]
@@ -139,11 +141,11 @@ prisma_checklist_mark <- function(checklist, item_id, status,
 #' @export
 prisma_checklist_validate <- function(checklist, require_complete = FALSE) {
   errors <- character()
-  required <- c("checklist","item_id","section","topic","reporting_prompt","status","location","evidence_note","reviewer")
+  required <- c("checklist","item_id","entry_id","section","topic","reporting_prompt","status","location","evidence_note","reviewer")
   if (!is.data.frame(checklist) || !all(required %in% names(checklist))) {
     return(list(valid = FALSE, errors = "Checklist is missing required columns.", pending = character()))
   }
-  if (anyDuplicated(paste(checklist$checklist, checklist$item_id))) errors <- c(errors, "Duplicate checklist item identifiers.")
+  if (anyDuplicated(checklist$entry_id)) errors <- c(errors, "Duplicate qualified checklist item identifiers.")
   allowed <- c("not_started","in_progress","reported","not_applicable")
   if (any(!checklist$status %in% allowed)) errors <- c(errors, "Unknown status value.")
   reported_without_location <- !is.na(checklist$status) & checklist$status == "reported" &

@@ -96,6 +96,7 @@ prisma_flow_validate <- function(flow) {
 
 .check_counts <- function(x) {
   v <- unlist(x, use.names = FALSE)
+  if (!is.numeric(v)) stop("Counts must be numeric whole numbers.", call. = FALSE)
   if (anyNA(v) || any(!is.finite(v)) || any(v < 0) || any(v != floor(v)))
     stop("Counts must be finite, non-missing, non-negative whole numbers.", call. = FALSE)
 }

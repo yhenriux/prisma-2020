@@ -1,0 +1,8 @@
+citEntry(
+  entry = "Manual",
+  title = "prisma2020R: Ferramentas Reprodutíveis para Relato PRISMA 2020",
+  author = personList(as.person("Yago Henrique Andrade Almeida")),
+  year = "2026",
+  url = "https://github.com/yhenriux/prisma-2020",
+  textVersion = "Yago Henrique Andrade Almeida (2026). prisma2020R: Ferramentas Reprodutíveis para Relato PRISMA 2020. https://github.com/yhenriux/prisma-2020"
+)

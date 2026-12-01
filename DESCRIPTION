@@ -1,0 +1,18 @@
+Package: prisma2020R
+Type: Package
+Title: Ferramentas Reprodutiveis para Relato PRISMA 2020
+Version: 0.1.0
+Authors@R: person("Yago Henrique Andrade Almeida", role = c("aut", "cre"), email = "yhenri.ux@gmail.com")
+Description: Gera modelos de checklist PRISMA 2020 e PRISMA 2020 for Abstracts,
+    organiza registros de busca e triagem, valida contagens do fluxo de estudos
+    e exporta fluxogramas e relatórios auditáveis. O pacote apoia o relato e a
+    rastreabilidade; não certifica qualidade metodológica nem substitui decisões
+    dos revisores.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: utils
+Suggests: knitr, rmarkdown
+URL: https://github.com/yhenriux/prisma-2020
+BugReports: https://github.com/yhenriux/prisma-2020/issues
+RoxygenNote: 7.3.2

@@ -12,7 +12,6 @@ License: MIT + file LICENSE
 Encoding: UTF-8
 Depends: R (>= 4.1.0)
 Imports: utils
-Suggests: knitr, rmarkdown
 URL: https://github.com/yhenriux/prisma-2020
 BugReports: https://github.com/yhenriux/prisma-2020/issues
 RoxygenNote: 7.3.2
